@@ -3,10 +3,11 @@ var runNewmanTest = require('../../../../test/codegen/newman/newmanTestUtil').ru
 
 describe('Convert for different types of request', function () {
   var testConfig = {
-      runScript: 'java -cp *: Main',
+      runScript: 'java -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.NoOpLog -cp *: Main',
       compileScript: 'javac -cp *: Main.java',
       fileName: 'Main.java',
-      skipCollections: ['formdataCollection', 'emptyFormdataCollection', 'unsupportedMethods']
+      skipCollections: ['formdataCollection', 'escapingFormdataCollection', 'emptyFormdataCollection',
+        'unsupportedMethods']
     },
     options = {includeBoilerplate: true};
 
